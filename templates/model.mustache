@@ -1,0 +1,8 @@
+{{#models}}
+{{#model}}
+{{#tsImports}}
+import { {{classname}} } from '{{filename}}';
+{{/tsImports}}
+{{#isEnum}}{{>modelEnum}}{{/isEnum}}{{^isEnum}}{{^oneOf}}{{>modelInterface}}{{/oneOf}}{{/isEnum}}
+{{/model}}
+{{/models}}

@@ -1,0 +1,17 @@
+{
+  "name": "base.sdk",
+  "version": "0.0.1",
+  "description": "Template library for backend communication",
+  "main": "index.js",
+  "scripts": {
+    "generate-sdk": "npm run generate-models && npm run generate-services && node ./scripts/move-request-params-interfaces",
+    "generate-models": "openapi-generator-cli generate -g typescript-angular -t ./templates -o . -i ./swagger.json --skip-validate-spec --global-property \"models,supportingFiles=models.ts\" -p \"fileNaming=kebab-case\"",
+    "generate-services": "openapi-generator-cli generate -g typescript-angular -t ./templates -o . -i ./swagger.json --skip-validate-spec --global-property apis  -p \"fileNaming=kebab-case,useSingleRequestParameter=true,withInterfaces=true\""
+  },
+  "dependencies": {
+    "rxjs": "~7.8.0",
+    "lodash-es": "^4.17.21"
+  },
+  "author": "Pedro Costa",
+  "license": "ISC"
+}

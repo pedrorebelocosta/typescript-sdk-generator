@@ -1,0 +1,63 @@
+import { Observable } from 'rxjs';
+import { BaseService } from '../classes/base-service';
+import { HttpResponse } from '../interfaces/http-response.interface';
+
+{{#imports}}
+import { {{ classname }} } from '{{ filename }}';
+{{/imports}}
+{{#withInterfaces}}
+import {
+    {{#useSingleRequestParameter}}{{#operations}}{{#operation}}{{#allParams.0}}{{#prefixParameterInterfaces}}{{classname}}{{/prefixParameterInterfaces}}{{operationIdCamelCase}}RequestParams,{{/allParams.0}}{{/operation}}{{/operations}}{{/useSingleRequestParameter}}
+} from '../model/{{classFilename}}.interface';
+{{/withInterfaces}}
+
+export class {{classname}} extends BaseService {
+    {{#operations}}
+    {{#operation}}
+
+    public static {{nickname}}({{#useSingleRequestParameter}}{{#allParams.0}}requestParameters{{^hasRequiredParams}}?{{/hasRequiredParams}}: {{#prefixParameterInterfaces}}{{classname}}{{/prefixParameterInterfaces}}{{operationIdCamelCase}}RequestParams, {{/allParams.0}}{{/useSingleRequestParameter}}observe?: 'body'): Observable<{{#returnType}}{{{returnType}}}{{/returnType}}{{^returnType}}void{{/returnType}}>;
+    public static {{nickname}}({{#useSingleRequestParameter}}{{#allParams.0}}requestParameters{{^hasRequiredParams}}?{{/hasRequiredParams}}: {{#prefixParameterInterfaces}}{{classname}}{{/prefixParameterInterfaces}}{{operationIdCamelCase}}RequestParams, {{/allParams.0}}{{/useSingleRequestParameter}}observe?: 'response'): Observable<HttpResponse<{{#returnType}}{{{returnType}}}{{/returnType}}{{^returnType}}void{{/returnType}}>>;
+    public static {{nickname}}({{#useSingleRequestParameter}}{{#allParams.0}}requestParameters{{^hasRequiredParams}}?{{/hasRequiredParams}}: {{#prefixParameterInterfaces}}{{classname}}{{/prefixParameterInterfaces}}{{operationIdCamelCase}}RequestParams, {{/allParams.0}}{{/useSingleRequestParameter}}observe: 'body' | 'response' = 'body'): Observable<{{#returnType}}{{{returnType}}} | HttpResponse<{{#returnType}}{{{returnType}}}{{/returnType}}{{^returnType}}void{{/returnType}}>{{/returnType}}{{^returnType}}void | HttpResponse<void>{{/returnType}}> {
+        {{#allParams}}
+        {{#useSingleRequestParameter}}
+        const {{paramName}} = requestParameters{{^hasRequiredVars}}?{{/hasRequiredVars}}.{{paramName}};
+        {{/useSingleRequestParameter}}
+        {{#required}}
+        if ({{paramName}} === null || {{paramName}} === undefined) {
+            throw new Error('Required parameter {{paramName}} was null or undefined when calling {{nickname}}.');
+        }
+        {{/required}}
+        {{/allParams}}
+
+        const params: Record<string, unknown> = {};
+        {{#queryParams}}
+        params['{{paramName}}'] = {{paramName}};
+        {{/queryParams}} 
+        const bodyParam{{^bodyParam}}{{^formParams}}: undefined {{/formParams}}{{/bodyParam}} = {{#bodyParam}}{{paramName}}{{/bodyParam}}{{^bodyParam}}{{#formParams}}{{paramName}}{{/formParams}}{{^formParams}}undefined{{/formParams}}{{/bodyParam}};
+        const body = {{#formParams}}new FormData();{{/formParams}}{{^formParams}}bodyParam;{{/formParams}}
+        {{#formParams}}
+        body.append('file', bodyParam);
+        {{/formParams}}
+        const headers: Record<string, string> = {};
+        {{#headerParams}}
+        if ({{paramName}} !== undefined && {{paramName}} !== null) {
+            headers['{{paramName}}'] = String({{paramName}});
+        }
+        {{/headerParams}}
+
+        const options = {
+            observe,
+            responseType: {{#isResponseFile}}'blob'{{/isResponseFile}}{{^isResponseFile}}'application/json'{{/isResponseFile}}
+        };
+
+        return this.request(
+            '{{httpMethod}}',
+            `{{{path}}}`,
+            { params, body, headers },
+            <any>options
+        );
+    }
+
+    {{/operation}}
+    {{/operations}}
+}

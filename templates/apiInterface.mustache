@@ -1,0 +1,17 @@
+{{#imports}}
+import { {{classname}} } from '../model/models';
+{{/imports}}
+
+{{#operations}}
+{{#useSingleRequestParameter}}
+{{#operation}}
+{{#allParams.0}}
+export interface {{#prefixParameterInterfaces}}{{classname}}{{/prefixParameterInterfaces}}{{operationIdCamelCase}}RequestParams {
+{{#allParams}}
+    {{paramName}}{{^required}}?{{/required}}: {{{dataType}}}{{#isNullable}} | null{{/isNullable}};
+{{/allParams}}
+}
+{{/allParams.0}}
+{{/operation}}
+{{/useSingleRequestParameter}}
+{{/operations}}
